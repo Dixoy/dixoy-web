@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import christmas from "./amigo-secreto/campaign.module.css";
 import PortfolioGallery from "./PortfolioGallery";
 import ProjectsCarousel from "./ProjectsCarousel";
 import central from "./multimediaFeature.module.css";
@@ -169,6 +171,7 @@ export default function Home() {
           </nav>
         </details>
       </header>
+      <Link href="/amigo-secreto" className={christmas.ribbon}><strong>🎁 Navidad con DIXOY</strong><span>Organiza tu amigo secreto gratis</span><span>Jugar ahora ↗</span></Link>
 
       <div className="hero-shell">
         <section className="hero">
