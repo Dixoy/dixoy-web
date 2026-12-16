@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import christmas from "./amigosecreto/campaign.module.css";
+import ChristmasBells from "./amigosecreto/ChristmasBells";
 import PortfolioGallery from "./PortfolioGallery";
 import ProjectsCarousel from "./ProjectsCarousel";
 import central from "./multimediaFeature.module.css";
@@ -173,8 +174,8 @@ export default function Home() {
       </header>
       {/* Seasonal entry: remove this link, the main class and the CSS import at campaign end. */}
       <Link href="/amigosecreto" className={christmas.floatingGame}>
-        <span className={christmas.gameIcon} aria-hidden="true">🎁</span>
-        <span>Jugar Amigo Secreto</span>
+        <ChristmasBells className={christmas.gameIcon} />
+        <span>Jugar Amigo Navideño</span>
         <span className={christmas.gameArrow} aria-hidden="true">→</span>
       </Link>
 

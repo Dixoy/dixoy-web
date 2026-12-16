@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./campaign.module.css";
+import ChristmasBells from "./ChristmasBells";
 
-const title = "Amigo Secreto de Navidad gratis | DIXOY";
-const description = "Crea tu grupo de Amigo Secreto, comparte un solo enlace y organiza el sorteo con tu empresa, familia o amigos. Entra con Google.";
+const title = "Amigo Navideño | Amigo secreto gratis de DIXOY";
+const description = "Crea tu grupo de Amigo Navideño, comparte un solo enlace y organiza el sorteo con tu empresa, familia o amigos. Entra con Google.";
 const canonical = "https://dixoy.co/amigosecreto";
 const app = "https://app.dixoy.co";
 const game = app + "/eventos/amigo-secreto";
@@ -35,7 +36,7 @@ export default function AmigoSecreto() {
       <section className={styles.hero} aria-labelledby="titulo-amigo-secreto">
         <div className={styles.copy}>
           <p className={styles.kicker}>NAVIDAD CON DIXOY</p>
-          <h1 id="titulo-amigo-secreto">Amigo <em>Secreto</em></h1>
+          <h1 id="titulo-amigo-secreto">Amigo <em>Navideño</em></h1>
           <p className={styles.description}>Organiza el intercambio de regalos de tu equipo, familia o amigos. Un solo enlace para invitar a todos.</p>
           <div className={styles.ctas}>
             <a className={styles.mainButton} href={game}>Crear mi grupo gratis</a>
@@ -46,7 +47,7 @@ export default function AmigoSecreto() {
         </div>
         <div className={styles.visual} aria-hidden="true">
           <div className={styles.halo} />
-          <div className={styles.star}>✦</div>
+          <ChristmasBells className={styles.heroBells} />
           <div className={styles.star2}>✧</div>
           <div className={styles.star3}>✦</div>
           <div className={styles.presentSmall}><i /><b /></div>
