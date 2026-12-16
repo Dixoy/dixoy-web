@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
+import christmas from "./amigosecreto/campaign.module.css";
 import PortfolioGallery from "./PortfolioGallery";
 import ProjectsCarousel from "./ProjectsCarousel";
 import central from "./multimediaFeature.module.css";
@@ -169,6 +171,10 @@ export default function Home() {
           </nav>
         </details>
       </header>
+      {/* Seasonal entry: remove this link and its CSS import when the campaign ends. */}
+      <Link href="/amigosecreto" className={christmas.ribbon}>
+        <strong>🎁 Navidad con DIXOY</strong><span>Jugar Amigo Secreto ↗</span>
+      </Link>
 
       <div className="hero-shell">
         <section className="hero">

@@ -1,0 +1,76 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import styles from "./campaign.module.css";
+
+const title = "Amigo Secreto de Navidad gratis | DIXOY";
+const description = "Crea tu grupo de Amigo Secreto, comparte un solo enlace y organiza el sorteo con tu empresa, familia o amigos. Entra con Google.";
+const canonical = "https://dixoy.co/amigosecreto";
+const app = "https://app.dixoy.co";
+const game = app + "/eventos/amigo-secreto";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: { title, description, url: canonical, locale: "es_CO", siteName: "DIXOY", type: "website" },
+  twitter: { card: "summary", title, description },
+};
+
+const steps = [
+  { icon: "🎄", title: "Crea tu grupo", text: "Define la fecha y el presupuesto del intercambio." },
+  { icon: "💌", title: "Comparte un enlace", text: "Cada invitado entra con Google y se registra por su cuenta." },
+  { icon: "🎁", title: "Haz el sorteo", text: "Quien organiza hace el sorteo. Cada participante ve solo a quién le tocó." },
+];
+
+export default function AmigoSecreto() {
+  return (
+    <main className={styles.campaign}>
+      <div className={styles.top}>
+        <Link href="/" aria-label="Volver al inicio de DIXOY">
+          <Image src="/logos/logo-dixoy-horizontal.svg" alt="DIXOY" width={150} height={39} priority />
+        </Link>
+        <Link href="/">Visitar DIXOY</Link>
+      </div>
+      <section className={styles.hero} aria-labelledby="titulo-amigo-secreto">
+        <div className={styles.copy}>
+          <p className={styles.kicker}>NAVIDAD CON DIXOY</p>
+          <h1 id="titulo-amigo-secreto">Amigo <em>Secreto</em></h1>
+          <p className={styles.description}>Organiza el intercambio de regalos de tu equipo, familia o amigos. Un solo enlace para invitar a todos.</p>
+          <div className={styles.ctas}>
+            <a className={styles.mainButton} href={game}>Crear mi grupo gratis</a>
+            <a className={styles.altButton} href={game + "?tab=participaciones"}>Ver mis participaciones</a>
+          </div>
+          <p className={styles.fine}>Entra con Google. No tienes que descargar nada.</p>
+          <p className={styles.fine}>¿Te invitaron? Abre el enlace que te envió quien organiza.</p>
+        </div>
+        <div className={styles.visual} aria-hidden="true">
+          <div className={styles.halo} />
+          <div className={styles.star}>✦</div>
+          <div className={styles.star2}>✧</div>
+          <div className={styles.star3}>✦</div>
+          <div className={styles.presentSmall}><i /><b /></div>
+          <div className={styles.presentLarge}><i /><b /><span className={styles.tag}>Para ti</span></div>
+          <div className={styles.presentBack}><i /><b /></div>
+        </div>
+      </section>
+      <section className={styles.how}>
+        <h2>Así funciona</h2>
+        <div className={styles.steps}>
+          {steps.map((step) => (
+            <article key={step.title}>
+              <span aria-hidden="true">{step.icon}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className={styles.business}>
+        <div><h2>¿Celebras con tu empresa?</h2><p>En DIXOY hacemos regalos corporativos personalizados. Y con DixApp te ayudamos a gestionar tu negocio.</p></div>
+        <div className={styles.businessLinks}><Link href="/soluciones/personalizado">Ver regalos corporativos</Link><a href={app}>Conoce DixApp</a></div>
+      </section>
+      <footer className={styles.footer}><span>Una experiencia de DIXOY, creada con DixApp.</span><Link href="/">dixoy.co</Link></footer>
+    </main>
+  );
+}
