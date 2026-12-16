@@ -134,7 +134,7 @@ const serviceItems = [
 
 export default function Home() {
   return (
-    <main id="inicio">
+    <main id="inicio" className={christmas.homeWithGame}>
       <header className="site-header">
         <BrandMark />
 
@@ -171,9 +171,11 @@ export default function Home() {
           </nav>
         </details>
       </header>
-      {/* Seasonal entry: remove this link and its CSS import when the campaign ends. */}
-      <Link href="/amigosecreto" className={christmas.ribbon}>
-        <strong>🎁 Navidad con DIXOY</strong><span>Jugar Amigo Secreto ↗</span>
+      {/* Seasonal entry: remove this link, the main class and the CSS import at campaign end. */}
+      <Link href="/amigosecreto" className={christmas.floatingGame}>
+        <span className={christmas.gameIcon} aria-hidden="true">🎁</span>
+        <span>Jugar Amigo Secreto</span>
+        <span className={christmas.gameArrow} aria-hidden="true">→</span>
       </Link>
 
       <div className="hero-shell">
