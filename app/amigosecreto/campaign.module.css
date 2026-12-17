@@ -74,3 +74,29 @@
 .invited strong{color:#85f1c8}.signInHelp{color:#eae5ff}.signInHelp a{color:#ffbd9e}
 .steps article{border-color:#dddaf2}.steps p,.business p{color:#535978}.business{background:#e9e5fb}.businessLinks a,.footer a{color:#493983}.footer{color:#545977}
 @media(max-width:760px){.hero h1{font-size:clamp(35px,11.5vw,68px)}.hero{padding-top:27px}.description{margin-bottom:20px}.floatingGame{min-height:54px;font-size:clamp(14px,4vw,16px)}}
+
+
+/* Rojo con profundidad; el fondo nunca compromete la lectura ni el toque. */
+.mainButton{
+  background:#ad1234;
+  background-image:linear-gradient(154deg,#ce2447 0%,#b31337 52%,#940d2e 100%);
+  border:1px solid #f9899b78;
+  box-shadow:inset 0 1px 0 #ffdce67d,0 7px 17px #2d0b3470;
+}
+.floatingGame{
+  background:#a91136;
+  background-image:linear-gradient(152deg,#cf2749 0%,#b31338 49%,#920d2c 100%);
+  border:1px solid #ffd9e2bf;
+  box-shadow:0 1px 2px #60122b30,0 9px 24px #46183958,0 2px 5px #46183942,inset 0 1px 0 #fff0f28c;
+}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
+  .floatingGame{
+    background-color:transparent;
+    background-image:linear-gradient(152deg,#cf2749f5 0%,#b31338f7 49%,#920d2cf7 100%);
+    -webkit-backdrop-filter:blur(12px) saturate(145%);
+    backdrop-filter:blur(12px) saturate(145%);
+  }
+}
+@media(hover:hover){
+  .mainButton:hover,.floatingGame:hover{background-image:linear-gradient(152deg,#bf1e42 0%,#a91237 50%,#820a28 100%)}
+}
