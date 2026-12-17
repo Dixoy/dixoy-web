@@ -89,7 +89,7 @@ export default function AmigoSecreto() {
       </section>
       <section className={styles.business}>
         <div><h2>¿Buscas un regalo personalizado?</h2><p>Amigo Navideño es gratis. Si te tocó regalar y quieres algo con nombre, foto o logo, explora los personalizados de DIXOY. Si organizas el intercambio con tu empresa, también puedes conocer DixApp.</p></div>
-        <div className={styles.businessLinks}><Link href="/soluciones/personalizado">Ver regalos personalizados</Link><a href={app}>Conoce DixApp</a></div>
+        <div className={styles.businessLinks}><Link href="/tienda#regalos">Ver regalos personalizados</Link><a href={app}>Conoce DixApp</a></div>
       </section>
       <footer className={styles.footer}><span>Una experiencia de DIXOY, creada con DixApp.</span><Link href="/">dixoy.co</Link></footer>
     </main>

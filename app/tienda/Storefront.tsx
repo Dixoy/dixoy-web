@@ -8,6 +8,7 @@ import styles from "./store.module.css";
 type Category =
   | "Todos"
   | "Textil corporativo"
+  | "Regalos y personalizados"
   | "Promocionales"
   | "Imagen y espacios";
 
@@ -16,7 +17,7 @@ type Product = {
   name: string;
   category: Exclude<Category, "Todos">;
   description: string;
-  image: string;
+  image?: string;
   minimum: string;
   mode: "Personalizable" | "Compra directa" | "Proyecto a medida";
   time: string;
@@ -24,6 +25,24 @@ type Product = {
 };
 
 const products: Product[] = [
+  {
+    id: "mug-personalizado",
+    name: "Mug personalizado",
+    category: "Regalos y personalizados",
+    description: "Personalízalo con un nombre, una foto o el logo de tu marca.",
+    minimum: "Por unidad o en cantidad · a cotizar",
+    mode: "Personalizable",
+    time: "Por confirmar",
+  },
+  {
+    id: "termo-personalizado",
+    name: "Termo personalizado",
+    category: "Regalos y personalizados",
+    description: "Un detalle con nombre o diseño, para regalar o para tu equipo.",
+    minimum: "Por unidad o en cantidad · a cotizar",
+    mode: "Personalizable",
+    time: "Por confirmar",
+  },
   {
     id: "camisetas-personalizadas",
     name: "Camisetas personalizadas",
@@ -117,6 +136,7 @@ const products: Product[] = [
 
 const categories: Category[] = [
   "Todos",
+  "Regalos y personalizados",
   "Textil corporativo",
   "Promocionales",
   "Imagen y espacios",
@@ -188,7 +208,7 @@ export default function Storefront() {
     ),
     "",
     "Nombre:",
-    "Empresa:",
+    "Empresa (si aplica):",
     "Ciudad:",
     "¿Tienes logo o diseño listo?:",
   ].join("\n");
@@ -275,15 +295,13 @@ export default function Storefront() {
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>
               <span />
-              Tienda corporativa DIXOY
+              Tienda DIXOY
             </p>
             <h1>
-              Productos que hacen visible <em>tu marca.</em>
+              Personalizados para regalar <em>y para tu empresa.</em>
             </h1>
             <p className={styles.heroDescription}>
-              Elige una solución, define la cantidad y cuéntanos cómo quieres
-              personalizarla. Nosotros te acompañamos desde el diseño hasta la
-              entrega.
+              Cotiza desde un detalle personal hasta un pedido para todo tu equipo. Elige el producto, indica la cantidad y cuéntanos cómo quieres personalizarlo.
             </p>
             <div className={styles.heroActions}>
               <a className={styles.primaryButton} href="#catalogo">
@@ -328,7 +346,7 @@ export default function Storefront() {
             </div>
             <div className={styles.heroFloatingCard}>
               <span>Pedido corporativo</span>
-              <strong>De 6 a 500+ unidades</strong>
+              <strong>Pedidos en cantidad</strong>
               <p>Producción escalable según tu necesidad.</p>
             </div>
           </div>
@@ -336,7 +354,7 @@ export default function Storefront() {
       </section>
 
       <section className={styles.catalog} id="catalogo">
-        <div className={styles.catalogHeading}>
+        <div className={styles.catalogHeading} id="regalos">
           <div>
             <p className={styles.sectionKicker}>Catálogo inicial</p>
             <h2>
@@ -344,8 +362,7 @@ export default function Storefront() {
             </h2>
           </div>
           <p>
-            Esta primera selección reúne productos y soluciones que podemos
-            personalizar para empresas, equipos, eventos y puntos de venta.
+            Un mismo catálogo para regalos personales, equipos y empresas. Cada producto indica su pedido mínimo o si puedes consultar desde una unidad.
           </p>
         </div>
 
@@ -375,6 +392,7 @@ export default function Storefront() {
               key={product.id}
             >
               <div className={styles.productImageWrap}>
+                {product.image ? (
                 <Image
                   alt={product.name}
                   className={styles.productImage}
@@ -383,6 +401,13 @@ export default function Storefront() {
                   src={product.image}
                   unoptimized
                 />
+                ) : (
+                <div aria-hidden="true" style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", background: "linear-gradient(135deg, #102545, #344f79)", color: "#fff" }}>
+                  <svg width="88" height="88" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 48 48">
+                    {product.id === "mug-personalizado" ? <path d="M9 14h25v13a8 8 0 0 1-8 8h-9a8 8 0 0 1-8-8zm25 3h3a4 4 0 0 1 0 8h-3M8 39h28" /> : <path d="M17 9h14v7H17zm1 7h12l3 5v15a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V21zm-3 10h18" />}
+                  </svg>
+                </div>
+                )}
                 <span
                   className={`${styles.modeBadge} ${
                     product.mode === "Proyecto a medida"
@@ -494,7 +519,7 @@ export default function Storefront() {
             width={986}
           />
         </Link>
-        <p>Productos y soluciones corporativas hechas para avanzar.</p>
+        <p>Productos personalizados para personas, equipos y empresas.</p>
         <div>
           <Link href="/">Inicio</Link>
           <a href="#catalogo">Productos</a>
@@ -538,13 +563,11 @@ export default function Storefront() {
                   {cartItems.map((product) => (
                     <article className={styles.cartItem} key={product.id}>
                       <div className={styles.cartThumb}>
-                        <Image
-                          alt=""
-                          fill
-                          sizes="72px"
-                          src={product.image}
-                          unoptimized
-                        />
+                        {product.image ? (
+                        <Image alt="" fill sizes="72px" src={product.image} unoptimized />
+                        ) : (
+                        <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: "100%", height: "100%", fontSize: "1.5rem" }}>🎁</span>
+                        )}
                       </div>
                       <div className={styles.cartItemCopy}>
                         <span>{product.mode}</span>
