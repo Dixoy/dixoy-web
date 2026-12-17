@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Storefront from "./Storefront";
 
 export const metadata: Metadata = {
-  title: "Tienda DIXOY | Productos corporativos personalizados",
+  title: "Tienda DIXOY | Regalos y productos personalizados",
   description:
-    "Explora productos corporativos, textiles, material promocional y soluciones personalizadas para tu empresa.",
+    "Cotiza regalos personalizados, textiles y promocionales para personas y empresas, por unidad o en cantidad según el producto.",
   alternates: {
     canonical: "/tienda",
   },
@@ -13,12 +13,12 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Tienda DIXOY | Productos corporativos personalizados",
+    title: "Tienda DIXOY | Regalos y productos personalizados",
     description:
-      "Textiles, promocionales y soluciones corporativas personalizadas para hacer visible tu marca.",
+      "Personalizados, textiles y promocionales para regalar y para tu empresa.",
     images: [
       {
-        alt: "Productos corporativos personalizados por DIXOY",
+        alt: "Regalos y productos personalizados por DIXOY",
         height: 630,
         url: "/og-dixoy.png",
         width: 1200,
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tienda DIXOY | Productos corporativos personalizados",
+    title: "Tienda DIXOY | Regalos y productos personalizados",
     description:
-      "Textiles, promocionales y soluciones corporativas personalizadas para hacer visible tu marca.",
+      "Personalizados, textiles y promocionales para regalar y para tu empresa.",
     images: ["/og-dixoy.png"],
   },
 };
