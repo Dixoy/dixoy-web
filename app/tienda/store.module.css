@@ -1472,3 +1472,17 @@
   .catalogPhotoWrap { aspect-ratio: 1.2 / 1; }
   .spotlightImage:has(.catalogPhoto) { aspect-ratio: 1.32 / 1; }
 }
+
+/* Keep the controls close to the visible products. */
+.catalog { padding-top: 32px; }
+.catalog .catalogHeading { align-items: baseline; column-gap: 14px; row-gap: 3px; }
+.catalogHeading > .catalogNote { margin: 0; font-size: 13px; line-height: 1.35; }
+.catalog .catalogSearch { margin-top: 10px; }
+.catalog .filters { margin-top: 8px; margin-bottom: 10px; }
+
+@media (max-width: 620px) {
+  .shopIntro { padding-bottom: 18px; }
+  .catalog { padding-top: 18px; }
+  .catalog .catalogHeading { gap: 3px; }
+  .catalogHeading h2 { font-size: 27px; }
+}
