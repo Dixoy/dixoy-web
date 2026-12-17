@@ -141,6 +141,7 @@ export default function Home() {
 
         <nav aria-label="Navegación principal" className="desktop-nav">
           <a href="/soluciones">Soluciones</a>
+          <a href="/tienda">Tienda</a>
           <a href="/servicios">Servicios</a>
           <a href="/proyectos">Proyectos</a>
           <a href="/portafolio/diseno">Portafolio</a>
@@ -164,6 +165,7 @@ export default function Home() {
           </summary>
           <nav aria-label="Navegación móvil">
             <a href="/soluciones">Soluciones</a>
+          <a href="/tienda">Tienda</a>
             <a href="/servicios">Servicios</a>
             <a href="/proyectos">Proyectos</a>
             <a href="/portafolio/diseno">Portafolio</a>
@@ -478,6 +480,7 @@ export default function Home() {
         </p>
         <div className="footer-links">
           <a href="/soluciones">Soluciones</a>
+          <a href="/tienda">Tienda</a>
           <a href="/servicios">Servicios</a>
           <a href="/usme">Usme</a>
           <a href="/proyectos">Proyectos</a>
