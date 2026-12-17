@@ -251,6 +251,7 @@ export default function Storefront() {
         </Link>
 
         <nav aria-label="Navegación de la tienda" className={styles.navigation}>
+          <a href="#regalos">Regalos</a>
           <a href="#catalogo">Productos</a>
           <a href="#como-funciona">Cómo funciona</a>
           <Link href="/#contacto">Contacto</Link>
@@ -332,6 +333,30 @@ export default function Storefront() {
               <p>Producción escalable según tu necesidad.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="regalos-titulo" className={styles.catalog} id="regalos">
+        <div className={styles.catalogHeading}>
+          <div>
+            <p className={styles.sectionKicker}>Regalos personalizados</p>
+            <h2 id="regalos-titulo">Un regalo para <span>tu amigo secreto.</span></h2>
+          </div>
+          <p>Si buscas una sola unidad, consulta opciones, precio y fecha de entrega antes de hacer tu pedido.</p>
+        </div>
+        <div className={styles.productGrid}>
+          {[
+            { name: "Mug personalizado", detail: "Una taza con su nombre, una frase o una foto." },
+            { name: "Termo personalizado", detail: "Un detalle útil con su nombre o diseño." },
+            { name: "Otro regalo personalizado", detail: "Cuéntanos qué tienes en mente y para cuándo lo necesitas." },
+          ].map((gift) => (
+            <article key={gift.name} className={styles.productCard}>
+              <div className={styles.productContent}>
+                <h3>{gift.name}</h3><p>{gift.detail}</p>
+                <a className={styles.primaryButton} href={`https://wa.me/573118072144?text=${encodeURIComponent("Hola DIXOY, quiero consultar precio, disponibilidad y fecha para una unidad de: " + gift.name + ".")}`} target="_blank" rel="noopener noreferrer">Consultar por WhatsApp <Arrow /></a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
