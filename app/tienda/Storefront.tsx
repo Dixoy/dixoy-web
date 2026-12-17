@@ -171,6 +171,12 @@ const products: Product[] = [
 const retailProducts = products.filter((product) => !product.service);
 const services = products.filter((product) => product.service);
 const spotlight = retailProducts.slice(0, 2);
+const catalogPriority = ["estuche-dos-esferos", "bolsas-ecologicas"];
+const catalogProducts = [
+  ...catalogPriority.flatMap((id) => retailProducts.filter((product) => product.id === id)),
+  ...retailProducts.filter((product) => !catalogPriority.includes(product.id) && !spotlight.includes(product)),
+  ...spotlight,
+];
 const fold = (value: string) =>
   value.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
@@ -285,7 +291,7 @@ export default function Storefront() {
   const [query, setQuery] = useState("");
   const [catalogMode, setCatalogMode] = useState<CatalogMode>("Personalizables");
   const modeProducts = useMemo(
-    () => retailProducts.filter((product) =>
+    () => catalogProducts.filter((product) =>
       catalogMode === "Personalizables" ? product.mode === "Personalizable" : product.mode === "Listo para comprar",
     ),
     [catalogMode],
@@ -433,7 +439,7 @@ export default function Storefront() {
       <section aria-labelledby="productos-titulo" className={styles.catalog} id="catalogo">
         <div className={styles.catalogHeading} id="regalos">
           <h2 id="productos-titulo">Productos</h2>
-          <p>Elige productos para personalizar o consulta los que se venden sin personalización.</p>
+          {catalogMode === "Personalizables" && <p className={styles.catalogNote}>Por encargo · Fotos de referencia</p>}
         </div>
         <div aria-label="Tipo de producto" className={styles.filters} role="group">
           {catalogModes.map((mode) => (
@@ -448,9 +454,6 @@ export default function Storefront() {
             </button>
           ))}
         </div>
-        {catalogMode === "Personalizables" && (
-          <p className={styles.noResults}>Las fotos muestran ejemplos. Cuéntanos tu idea y confirmamos el diseño, el precio y la entrega antes de producir.</p>
-        )}
         {modeProducts.length ? (
           <>
         <label className={styles.catalogSearch}>
