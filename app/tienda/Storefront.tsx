@@ -17,7 +17,10 @@ type Product = {
   name: string;
   category: Exclude<Category, "Todos">;
   description: string;
-  image?: string;
+  image: string;
+  imageAlt?: string;
+  example?: { image: string; alt: string };
+  catalogPhoto?: boolean;
   minimum: string;
   mode: "Personalizable" | "Compra directa" | "Proyecto a medida";
   time: string;
@@ -31,7 +34,11 @@ const products: Product[] = [
     searchTerms: "mugs taza tazas pocillo pocillos",
     name: "Mug personalizado",
     category: "Regalos y personalizados",
-    description: "Personalízalo con un nombre, una foto o el logo de tu marca.",
+    description: "Personalízalo con una inicial, una ilustración, una foto o el logo de tu marca.",
+    image: "/media/catalogo/mug-inicial.webp",
+    imageAlt: "Mug blanco personalizado con una inicial",
+    example: { image: "/media/catalogo/mug-ilustrado.webp", alt: "Mug personalizado con ilustración sobre fondo multicolor" },
+    catalogPhoto: true,
     minimum: "Por unidad o en cantidad · a cotizar",
     mode: "Personalizable",
     time: "Por confirmar",
@@ -41,7 +48,10 @@ const products: Product[] = [
     searchTerms: "termos botella botellas",
     name: "Termo personalizado",
     category: "Regalos y personalizados",
-    description: "Un detalle con nombre o diseño, para regalar o para tu equipo.",
+    description: "Termo metálico para personalizar con nombre o diseño. Consulta acabados disponibles.",
+    image: "/media/catalogo/termo-metalico.webp",
+    imageAlt: "Tres termos metálicos de referencia en negro, azul y plateado",
+    catalogPhoto: true,
     minimum: "Por unidad o en cantidad · a cotizar",
     mode: "Personalizable",
     time: "Por confirmar",
@@ -80,12 +90,27 @@ const products: Product[] = [
     time: "8–12 días hábiles",
   },
   {
+    id: "estuche-dos-esferos",
+    name: "Estuche con dos esferos",
+    category: "Regalos y personalizados",
+    searchTerms: "boligrafo boligrafos bolígrafo bolígrafos lapicero lapiceros kit set",
+    description: "Dos esferos de acabado negro en su estuche. Consulta opciones de personalización.",
+    image: "/media/catalogo/estuche-esferos.webp",
+    imageAlt: "Estuche negro abierto con dos esferos negros y detalles plateados",
+    catalogPhoto: true,
+    minimum: "Cantidad a cotizar",
+    mode: "Personalizable",
+    time: "Por confirmar",
+  },
+  {
     id: "bolsas-ecologicas",
     name: "Bolsas ecológicas",
     category: "Promocionales",
     description:
       "Bolsas reutilizables impresas con tu identidad para entregas, eventos y campañas de marca.",
-    image: "/media/projects/corporate-textile/printed-totes.webp",
+    image: "/media/catalogo/bolsa-promocional.webp",
+    imageAlt: "Bolsa promocional blanca con asas verdes y el logo de DIXOY",
+    catalogPhoto: true,
     minimum: "Desde 50 unidades",
     mode: "Personalizable",
     time: "5–8 días hábiles",
@@ -183,32 +208,28 @@ const Chevron = () => (
   </svg>
 );
 
-function ProductVisual({ product }: { product: Product }) {
-  return <>{product.image ? (
-        <Image
-          alt={product.name}
-          className={styles.productImage}
-          fill
-          sizes="(max-width: 720px) 50vw, (max-width: 1100px) 50vw, 33vw"
-          src={product.image}
-          unoptimized
-        />
-        ) : (
-        <div aria-hidden="true" className={styles.productPlaceholder}>
-          <svg fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 48 48">
-            {product.id === "mug-personalizado" ? <path d="M9 14h25v13a8 8 0 0 1-8 8h-9a8 8 0 0 1-8-8zm25 3h3a4 4 0 0 1 0 8h-3M8 39h28" /> : <path d="M17 9h14v7H17zm1 7h12l3 5v15a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V21zm-3 10h18" />}
-          </svg>
-        </div>
-        )}</>;
+function ProductVisual({ product, alternate = false }: { product: Product; alternate?: boolean }) {
+  const example = alternate ? product.example : undefined;
+  return (
+    <Image
+      alt={example?.alt || product.imageAlt || product.name}
+      className={product.catalogPhoto ? styles.catalogPhoto : styles.productImage}
+      fill
+      sizes="(max-width: 1100px) 50vw, 33vw"
+      src={example?.image || product.image}
+      unoptimized
+    />
+  );
 }
 
 function ProductCard({ product, addProduct }: { product: Product; addProduct: (id: string) => void }) {
+  const [alternate, setAlternate] = useState(false);
   return (
     <article
       className={styles.productCard}
     >
-      <div className={styles.productImageWrap}>
-        <ProductVisual product={product} />
+      <div className={product.catalogPhoto ? styles.catalogPhotoWrap : styles.productImageWrap}>
+        <ProductVisual alternate={alternate} product={product} />
         <span
           className={`${styles.modeBadge} ${
             product.mode === "Proyecto a medida"
@@ -225,6 +246,12 @@ function ProductCard({ product, addProduct }: { product: Product; addProduct: (i
         <span className={styles.productCategory}>{product.category}</span>
         <h3>{product.name}</h3>
         <p>{product.description}</p>
+        {product.example && (
+          <div aria-label={"Ejemplos de " + product.name} className={styles.exampleChoices} role="group">
+            <button aria-pressed={!alternate} onClick={() => setAlternate(false)} type="button">Inicial</button>
+            <button aria-pressed={alternate} onClick={() => setAlternate(true)} type="button">Ilustrado</button>
+          </div>
+        )}
         <dl>
           <div>
             <dt>Pedido</dt>
@@ -557,11 +584,7 @@ export default function Storefront() {
                   {cartItems.map((product) => (
                     <article className={styles.cartItem} key={product.id}>
                       <div className={styles.cartThumb}>
-                        {product.image ? (
                         <Image alt="" fill sizes="72px" src={product.image} unoptimized />
-                        ) : (
-                        <span aria-hidden="true" style={{ display: "grid", placeItems: "center", width: "100%", height: "100%", fontSize: "1.5rem" }}>🎁</span>
-                        )}
                       </div>
                       <div className={styles.cartItemCopy}>
                         <span>{product.mode}</span>
