@@ -47,3 +47,56 @@
 
 .signInHelp { max-width: 440px; margin: 14px 0 0; font-size: 14px; line-height: 1.48; color: #f7f6eb; }
 .signInHelp a { color: #ffdc91; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+
+
+/* Identidad compartida con el juego; rojo y verde como acentos de temporada. */
+@font-face{font-family:Sora;src:url('/amigo-navideno/sora.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+.campaign{background:#f3f2fc;color:#171b39;font-family:Sora,system-ui,sans-serif}
+.top>a:last-child{color:#423775}
+.hero{background:radial-gradient(ellipse at 92% 110%,#493381,transparent 59%),linear-gradient(119deg,#161839,#24224c 72%);box-shadow:0 14px 36px #1c17452e}
+.hero::before{background:radial-gradient(ellipse at 92% 20%,#8b78cd48,transparent 54%);mask-image:none;opacity:.9}
+.kicker,.hero h1 em{color:#ffae84}.description,.fine{color:#eae5ff}
+.hero h1{letter-spacing:-.06em}
+.mainButton,.floatingGame{background:#c51b3d;color:#fff!important}
+.mainButton:hover,.floatingGame:hover{background:#ad1032}
+.floatingGame{box-shadow:0 6px 21px #33172f4d;font-family:Sora,system-ui,sans-serif}
+.altButton{background:#f1eaff18;border-color:#d6caff90}
+.campaign a:focus-visible{outline-color:#ffa88a}
+.halo{background:#8a6cf05b}
+.presentLarge{background:linear-gradient(122deg,#bcabff,#7960d1);box-shadow:0 22px 28px #110b2f66}
+.presentLarge i,.presentLarge b{background:#ff9c71}.presentLarge::before,.presentLarge::after{border-color:#ffad87}
+.presentSmall{background:linear-gradient(120deg,#ffbc9d,#f38358);box-shadow:0 22px 28px #110b2f66}
+.presentSmall i,.presentSmall b{background:#d81d42}.presentSmall::before,.presentSmall::after{border-color:#ef3156}
+.presentBack{background:#dbffeb;box-shadow:0 22px 28px #110b2f66}
+.presentBack i,.presentBack b{background:#1ab877}.presentBack::before,.presentBack::after{border-color:#25da90}
+.star2{color:#48e7a9}.star3{color:#ffa78b}.tag{background:#fff1e7;color:#432c60;font-family:Sora,system-ui,sans-serif;font-style:normal}
+.invited{max-width:46ch;margin:15px 0 0;padding:12px 14px;border:1px solid #6debbf57;border-radius:12px;background:#60e8b316;color:#f1fff9;font-size:14px;line-height:1.5}
+.invited strong{color:#85f1c8}.signInHelp{color:#eae5ff}.signInHelp a{color:#ffbd9e}
+.steps article{border-color:#dddaf2}.steps p,.business p{color:#535978}.business{background:#e9e5fb}.businessLinks a,.footer a{color:#493983}.footer{color:#545977}
+@media(max-width:760px){.hero h1{font-size:clamp(35px,11.5vw,68px)}.hero{padding-top:27px}.description{margin-bottom:20px}.floatingGame{min-height:54px;font-size:clamp(14px,4vw,16px)}}
+
+
+/* Rojo con profundidad; el fondo nunca compromete la lectura ni el toque. */
+.mainButton{
+  background:#ad1234;
+  background-image:linear-gradient(154deg,#ce2447 0%,#b31337 52%,#940d2e 100%);
+  border:1px solid #f9899b78;
+  box-shadow:inset 0 1px 0 #ffdce67d,0 7px 17px #2d0b3470;
+}
+.floatingGame{
+  background:#a91136;
+  background-image:linear-gradient(152deg,#cf2749 0%,#b31338 49%,#920d2c 100%);
+  border:1px solid #ffd9e2bf;
+  box-shadow:0 1px 2px #60122b30,0 9px 24px #46183958,0 2px 5px #46183942,inset 0 1px 0 #fff0f28c;
+}
+@supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
+  .floatingGame{
+    background-color:transparent;
+    background-image:linear-gradient(152deg,#cf2749f5 0%,#b31338f7 49%,#920d2cf7 100%);
+    -webkit-backdrop-filter:blur(12px) saturate(145%);
+    backdrop-filter:blur(12px) saturate(145%);
+  }
+}
+@media(hover:hover){
+  .mainButton:hover,.floatingGame:hover{background-image:linear-gradient(152deg,#bf1e42 0%,#a91237 50%,#820a28 100%)}
+}

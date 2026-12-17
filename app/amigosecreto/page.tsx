@@ -43,9 +43,9 @@ export default function AmigoSecreto() {
             <a className={styles.mainButton} href={game}>Crear mi grupo gratis</a>
             <a className={styles.altButton} href={game + "?tab=participaciones"}>Ver mis participaciones</a>
           </div>
-          <p className={styles.fine}>Entra con Google. No tienes que descargar nada.</p>
-          <p className={styles.signInHelp}>¿El botón de Google te devuelve al inicio? Si ya tienes una cuenta de DixApp, <a href={existingAccountLogin}>entra con Google desde DixApp</a>.</p>
-          <p className={styles.fine}>¿Te invitaron? Abre el enlace que te envió quien organiza.</p>
+          <p className={styles.fine}>Continúa con Google. No tienes que descargar nada.</p>
+          <p className={styles.invited}><strong>¿Te invitaron?</strong> Usa el enlace que recibiste para entrar al grupo correcto.</p>
+          <p className={styles.signInHelp}>¿Ya tienes cuenta de DixApp y necesitas ayuda para entrar? <a href={existingAccountLogin}>Abrir el acceso de DixApp</a>.</p>
         </div>
         <div className={styles.visual} aria-hidden="true">
           <div className={styles.halo} />
