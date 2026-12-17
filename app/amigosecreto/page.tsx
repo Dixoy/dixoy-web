@@ -9,6 +9,7 @@ const description = "Crea tu grupo de Amigo Navideño, comparte un solo enlace y
 const canonical = "https://dixoy.co/amigosecreto";
 const app = "https://app.dixoy.co";
 const game = app + "/eventos/amigo-secreto";
+const existingAccountLogin = app + "/login?returnTo=" + encodeURIComponent("/eventos/amigo-secreto");
 
 export const metadata: Metadata = {
   title,
@@ -43,6 +44,7 @@ export default function AmigoSecreto() {
             <a className={styles.altButton} href={game + "?tab=participaciones"}>Ver mis participaciones</a>
           </div>
           <p className={styles.fine}>Entra con Google. No tienes que descargar nada.</p>
+          <p className={styles.signInHelp}>¿El botón de Google te devuelve al inicio? Si ya tienes una cuenta de DixApp, <a href={existingAccountLogin}>entra con Google desde DixApp</a>.</p>
           <p className={styles.fine}>¿Te invitaron? Abre el enlace que te envió quien organiza.</p>
         </div>
         <div className={styles.visual} aria-hidden="true">

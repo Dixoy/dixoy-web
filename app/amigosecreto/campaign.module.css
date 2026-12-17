@@ -44,3 +44,6 @@
 }
 
 .heroBells { position: absolute; width: clamp(68px, 23%, 106px); top: 3%; right: 6%; z-index: 6; filter: drop-shadow(0 9px 9px #092a2344); }
+
+.signInHelp { max-width: 440px; margin: 14px 0 0; font-size: 14px; line-height: 1.48; color: #f7f6eb; }
+.signInHelp a { color: #ffdc91; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
