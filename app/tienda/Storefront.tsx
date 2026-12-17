@@ -21,12 +21,14 @@ type Product = {
   minimum: string;
   mode: "Personalizable" | "Compra directa" | "Proyecto a medida";
   time: string;
-  featured?: boolean;
+  service?: boolean;
+  searchTerms?: string;
 };
 
 const products: Product[] = [
   {
     id: "mug-personalizado",
+    searchTerms: "mugs taza tazas pocillo pocillos",
     name: "Mug personalizado",
     category: "Regalos y personalizados",
     description: "Personalízalo con un nombre, una foto o el logo de tu marca.",
@@ -36,6 +38,7 @@ const products: Product[] = [
   },
   {
     id: "termo-personalizado",
+    searchTerms: "termos botella botellas",
     name: "Termo personalizado",
     category: "Regalos y personalizados",
     description: "Un detalle con nombre o diseño, para regalar o para tu equipo.",
@@ -53,7 +56,6 @@ const products: Product[] = [
     minimum: "Desde 12 unidades",
     mode: "Personalizable",
     time: "5–8 días hábiles",
-    featured: true,
   },
   {
     id: "polos-corporativos",
@@ -101,6 +103,7 @@ const products: Product[] = [
   },
   {
     id: "dotacion-integral",
+    service: true,
     name: "Dotación integral de equipo",
     category: "Textil corporativo",
     description:
@@ -112,6 +115,7 @@ const products: Product[] = [
   },
   {
     id: "estampado-produccion",
+    service: true,
     name: "Producción de estampados",
     category: "Promocionales",
     description:
@@ -123,6 +127,7 @@ const products: Product[] = [
   },
   {
     id: "ambientacion-punto-venta",
+    service: true,
     name: "Ambientación de punto de venta",
     category: "Imagen y espacios",
     description:
@@ -134,12 +139,17 @@ const products: Product[] = [
   },
 ];
 
+const retailProducts = products.filter((product) => !product.service);
+const services = products.filter((product) => product.service);
+const spotlight = retailProducts.slice(0, 2);
+const fold = (value: string) =>
+  value.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
 const categories: Category[] = [
   "Todos",
   "Regalos y personalizados",
   "Textil corporativo",
   "Promocionales",
-  "Imagen y espacios",
 ];
 
 const Arrow = ({ size = 18 }: { size?: number }) => (
@@ -173,18 +183,83 @@ const Chevron = () => (
   </svg>
 );
 
+function ProductVisual({ product }: { product: Product }) {
+  return <>{product.image ? (
+        <Image
+          alt={product.name}
+          className={styles.productImage}
+          fill
+          sizes="(max-width: 720px) 50vw, (max-width: 1100px) 50vw, 33vw"
+          src={product.image}
+          unoptimized
+        />
+        ) : (
+        <div aria-hidden="true" className={styles.productPlaceholder}>
+          <svg fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 48 48">
+            {product.id === "mug-personalizado" ? <path d="M9 14h25v13a8 8 0 0 1-8 8h-9a8 8 0 0 1-8-8zm25 3h3a4 4 0 0 1 0 8h-3M8 39h28" /> : <path d="M17 9h14v7H17zm1 7h12l3 5v15a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V21zm-3 10h18" />}
+          </svg>
+        </div>
+        )}</>;
+}
+
+function ProductCard({ product, addProduct }: { product: Product; addProduct: (id: string) => void }) {
+  return (
+    <article
+      className={styles.productCard}
+    >
+      <div className={styles.productImageWrap}>
+        <ProductVisual product={product} />
+        <span
+          className={`${styles.modeBadge} ${
+            product.mode === "Proyecto a medida"
+              ? styles.projectBadge
+              : product.mode === "Compra directa"
+                ? styles.directBadge
+                : ""
+          }`}
+        >
+          {product.mode}
+        </span>
+      </div>
+      <div className={styles.productContent}>
+        <span className={styles.productCategory}>{product.category}</span>
+        <h3>{product.name}</h3>
+        <p>{product.description}</p>
+        <dl>
+          <div>
+            <dt>Pedido</dt>
+            <dd>{product.minimum}</dd>
+          </div>
+          <div>
+            <dt>Entrega</dt>
+            <dd>{product.time}</dd>
+          </div>
+        </dl>
+        <button aria-label={product.mode === "Proyecto a medida" ? "Añadir a mi solicitud: " + product.name : "Agregar " + product.name + " al pedido"} onClick={() => addProduct(product.id)} type="button">
+          {product.mode === "Proyecto a medida"
+            ? "Añadir a mi solicitud"
+            : "Agregar"}
+          <Chevron />
+        </button>
+      </div>
+    </article>
+  );
+}
+
 export default function Storefront() {
   const [activeCategory, setActiveCategory] = useState<Category>("Todos");
   const [cart, setCart] = useState<Record<string, number>>({});
   const [cartOpen, setCartOpen] = useState(false);
 
-  const visibleProducts = useMemo(
-    () =>
-      activeCategory === "Todos"
-        ? products
-        : products.filter((product) => product.category === activeCategory),
-    [activeCategory],
-  );
+  const [query, setQuery] = useState("");
+  const visibleProducts = useMemo(() => {
+    const terms = fold(query.trim()).split(/\s+/).filter(Boolean);
+    return retailProducts.filter((product) => {
+      if (activeCategory !== "Todos" && activeCategory !== product.category) return false;
+      const searchable = fold([product.name, product.category, product.description, product.searchTerms || ""].join(" "));
+      return terms.every((term) => searchable.includes(term));
+    });
+  }, [activeCategory, query]);
 
   const cartItems = useMemo(
     () =>
@@ -290,89 +365,46 @@ export default function Storefront() {
         </button>
       </header>
 
-      <section className={styles.hero}>
-        <div className={styles.heroGrid}>
-          <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>
-              <span />
-              Tienda DIXOY
-            </p>
-            <h1>
-              Personalizados para regalar <em>y para tu empresa.</em>
-            </h1>
-            <p className={styles.heroDescription}>
-              Cotiza desde un detalle personal hasta un pedido para todo tu equipo. Elige el producto, indica la cantidad y cuéntanos cómo quieres personalizarlo.
-            </p>
-            <div className={styles.heroActions}>
-              <a className={styles.primaryButton} href="#catalogo">
-                Explorar productos
-                <Arrow />
-              </a>
-              <a className={styles.secondaryButton} href="#como-funciona">
-                Cómo comprar
-              </a>
-            </div>
-            <ul className={styles.heroModes}>
-              <li>
-                <span>01</span>
-                Compra directa
-              </li>
-              <li>
-                <span>02</span>
-                Personalizable
-              </li>
-              <li>
-                <span>03</span>
-                Proyecto a medida
-              </li>
-            </ul>
+      <section aria-labelledby="tienda-titulo" className={styles.shopIntro}>
+        <div className={styles.shopInner}>
+          <p className={styles.eyebrow}><span />Tienda DIXOY</p>
+          <h1 id="tienda-titulo">Personalizados para regalar <em>y para tu empresa.</em></h1>
+          <div aria-label="Productos destacados" className={styles.spotlight}>
+            {spotlight.map((product) => (
+              <article className={styles.spotlightCard} key={product.id}>
+                <div className={styles.spotlightImage}>
+                  <ProductVisual product={product} />
+                </div>
+                <div className={styles.spotlightCopy}>
+                  <h2>{product.name}</h2>
+                  <p>Por unidad o en cantidad</p>
+                  <button aria-label={"Agregar " + product.name + " al pedido"} onClick={() => addProduct(product.id)} type="button">
+                    Agregar <Chevron />
+                  </button>
+                </div>
+              </article>
+            ))}
           </div>
-
-          <div className={styles.heroVisual}>
-            <Image
-              alt="Uniformes corporativos personalizados por DIXOY"
-              className={styles.heroImage}
-              fill
-              priority
-              sizes="(max-width: 900px) 100vw, 48vw"
-              src="/media/projects/corporate-textile/team-uniforms.webp"
-              unoptimized
-            />
-            <div className={styles.heroShade} />
-            <div className={styles.featuredLabel}>
-              <span>Selección DIXOY</span>
-              <strong>Identidad para todo tu equipo</strong>
-              <p>Prendas, técnicas y tallas coordinadas en un solo pedido.</p>
-            </div>
-            <div className={styles.heroFloatingCard}>
-              <span>Pedido corporativo</span>
-              <strong>Pedidos en cantidad</strong>
-              <p>Producción escalable según tu necesidad.</p>
-            </div>
+          <div className={styles.shopActions}>
+            <a className={styles.primaryButton} href="#catalogo">Explorar productos <Arrow size={15} /></a>
+            <a className={styles.secondaryButton} href="#como-funciona">Cómo comprar</a>
           </div>
         </div>
       </section>
 
-      <section className={styles.catalog} id="catalogo">
+      <section aria-labelledby="productos-titulo" className={styles.catalog} id="catalogo">
         <div className={styles.catalogHeading} id="regalos">
-          <div>
-            <p className={styles.sectionKicker}>Catálogo inicial</p>
-            <h2>
-              Elige el punto de partida. <span>Nosotros lo adaptamos.</span>
-            </h2>
-          </div>
-          <p>
-            Un mismo catálogo para regalos personales, equipos y empresas. Cada producto indica su pedido mínimo o si puedes consultar desde una unidad.
-          </p>
+          <h2 id="productos-titulo">Productos</h2>
+          <p>Personalizados para personas y empresas. Cada ficha indica qué cantidades puedes cotizar.</p>
         </div>
-
-        <div
-          aria-label="Filtrar productos por categoría"
-          className={styles.filters}
-          role="group"
-        >
+        <label className={styles.catalogSearch}>
+          <span>Buscar en el catálogo</span>
+          <input onChange={(event) => setQuery(event.target.value)} placeholder="Ej. mugs, termos o camisetas" type="search" value={query} />
+        </label>
+        <div aria-label="Filtrar productos por categoría" className={styles.filters} role="group">
           {categories.map((category) => (
             <button
+              aria-pressed={activeCategory === category}
               className={activeCategory === category ? styles.activeFilter : ""}
               key={category}
               onClick={() => setActiveCategory(category)}
@@ -382,68 +414,18 @@ export default function Storefront() {
             </button>
           ))}
         </div>
-
-        <div className={styles.productGrid}>
-          {visibleProducts.map((product) => (
-            <article
-              className={`${styles.productCard} ${
-                product.featured ? styles.featuredProduct : ""
-              }`}
-              key={product.id}
-            >
-              <div className={styles.productImageWrap}>
-                {product.image ? (
-                <Image
-                  alt={product.name}
-                  className={styles.productImage}
-                  fill
-                  sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                  src={product.image}
-                  unoptimized
-                />
-                ) : (
-                <div aria-hidden="true" style={{ position: "absolute", inset: 0, display: "grid", placeItems: "center", background: "linear-gradient(135deg, #102545, #344f79)", color: "#fff" }}>
-                  <svg width="88" height="88" fill="none" stroke="currentColor" strokeWidth="1.6" viewBox="0 0 48 48">
-                    {product.id === "mug-personalizado" ? <path d="M9 14h25v13a8 8 0 0 1-8 8h-9a8 8 0 0 1-8-8zm25 3h3a4 4 0 0 1 0 8h-3M8 39h28" /> : <path d="M17 9h14v7H17zm1 7h12l3 5v15a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V21zm-3 10h18" />}
-                  </svg>
-                </div>
-                )}
-                <span
-                  className={`${styles.modeBadge} ${
-                    product.mode === "Proyecto a medida"
-                      ? styles.projectBadge
-                      : product.mode === "Compra directa"
-                        ? styles.directBadge
-                        : ""
-                  }`}
-                >
-                  {product.mode}
-                </span>
-              </div>
-              <div className={styles.productContent}>
-                <span className={styles.productCategory}>{product.category}</span>
-                <h3>{product.name}</h3>
-                <p>{product.description}</p>
-                <dl>
-                  <div>
-                    <dt>Pedido</dt>
-                    <dd>{product.minimum}</dd>
-                  </div>
-                  <div>
-                    <dt>Entrega</dt>
-                    <dd>{product.time}</dd>
-                  </div>
-                </dl>
-                <button onClick={() => addProduct(product.id)} type="button">
-                  {product.mode === "Proyecto a medida"
-                    ? "Añadir a mi solicitud"
-                    : "Agregar al pedido"}
-                  <Chevron />
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
+        {visibleProducts.length ? (
+          <div className={styles.productGrid}>
+            {visibleProducts.map((product) => <ProductCard addProduct={addProduct} key={product.id} product={product} />)}
+          </div>
+        ) : (
+          <div className={styles.noResults}>
+            <p role="status">No encontramos productos con esa búsqueda.</p>
+            <button className={styles.secondaryButton} onClick={() => { setQuery(""); setActiveCategory("Todos"); }} type="button">
+              Ver todos los productos
+            </button>
+          </div>
+        )}
       </section>
 
       <section className={styles.process} id="como-funciona">
@@ -490,6 +472,18 @@ export default function Storefront() {
         </ol>
       </section>
 
+      <section aria-labelledby="servicios-titulo" className={styles.services}>
+        <div className={styles.catalogHeading}>
+          <div>
+            <p className={styles.sectionKicker}>Soluciones a medida</p>
+            <h2 id="servicios-titulo">Servicios para tu empresa</h2>
+          </div>
+          <p>Dotación, estampado de producción y ambientación de espacios para equipos y marcas.</p>
+        </div>
+        <div className={styles.productGrid}>
+          {services.map((product) => <ProductCard addProduct={addProduct} key={product.id} product={product} />)}
+        </div>
+      </section>
       <section className={styles.customCta}>
         <div>
           <p className={styles.sectionKicker}>¿No encuentras lo que buscas?</p>
