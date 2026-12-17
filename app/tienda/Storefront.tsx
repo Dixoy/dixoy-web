@@ -326,10 +326,7 @@ export default function Storefront() {
         `• ${product.quantity} × ${product.name} (${product.minimum})`,
     ),
     "",
-    "Nombre:",
-    "Empresa (si aplica):",
-    "Ciudad:",
-    "¿Tienes logo o diseño listo?:",
+    "¿Tienes logo o diseño listo?",
   ].join("\n");
 
   const whatsappLink = `https://wa.me/573118072144?text=${encodeURIComponent(
