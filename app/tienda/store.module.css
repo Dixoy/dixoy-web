@@ -1256,3 +1256,166 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+
+.shopIntro {
+  background:
+    radial-gradient(ellipse at 90% 10%, #e5edf6, transparent 54%),
+    linear-gradient(135deg, #fff, #f3f6f9);
+  border-top: 4px solid var(--store-orange);
+  padding: 114px 48px 46px;
+}
+
+.shopInner { margin: 0 auto; max-width: 1324px; }
+.shopInner .eyebrow { margin-bottom: 10px; }
+
+.shopInner h1 {
+  color: #111a29;
+  font-size: clamp(30px, 4.8vw, 66px);
+  font-weight: 630;
+  letter-spacing: -0.052em;
+  line-height: 1.06;
+  margin: 0;
+}
+
+.shopInner h1 em { color: var(--store-blue); font-style: normal; }
+
+.spotlight {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 23px;
+  max-width: 850px;
+}
+
+.spotlightCard {
+  background: #fff;
+  border: 1px solid #cad9e7;
+  border-radius: 19px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.spotlightImage { background: #e5eaf0; min-height: 160px; position: relative; }
+.productPlaceholder {
+  color: white;
+  background: linear-gradient(140deg, #11284a, #486486);
+  display: grid;
+  inset: 0;
+  place-items: center;
+  position: absolute;
+}
+.productPlaceholder svg { width: clamp(49px, 35%, 88px); }
+
+.spotlightCopy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 13px 15px 6px;
+}
+.spotlightCopy h2 {
+  color: var(--store-blue);
+  font-size: clamp(15px, 2vw, 23px);
+  letter-spacing: -0.03em;
+  line-height: 1.22;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+.spotlightCopy p {
+  color: #526073;
+  font-size: 12px;
+  line-height: 1.35;
+  margin: 5px 0 0;
+}
+
+.spotlightCopy button {
+  align-items: center;
+  background: none;
+  border: 0;
+  color: var(--store-blue);
+  cursor: pointer;
+  display: flex;
+  font-size: 13px;
+  font-weight: 720;
+  gap: 4px;
+  justify-content: space-between;
+  margin-top: auto;
+  min-height: 44px;
+  padding: 0;
+  width: 100%;
+}
+.spotlightCopy button svg {
+  flex: 0 0 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.shopActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.shopActions a { gap: 8px; min-height: 46px; padding: 0 15px; }
+
+.catalog { padding-top: 58px; padding-bottom: 72px; }
+.catalogHeading { gap: 20px; }
+.catalog[id], .catalogHeading[id], .process[id] { scroll-margin-top: 88px; }
+.catalogSearch { display: grid; font-size: 13px; font-weight: 660; gap: 7px; margin-top: 24px; max-width: 480px; }
+.catalogSearch input {
+  background: white;
+  border: 1px solid #b7c9d9;
+  border-radius: 12px;
+  color: #172536;
+  font-size: 16px;
+  min-height: 47px;
+  padding: 0 13px;
+  width: 100%;
+}
+.filters { flex-wrap: wrap; margin: 12px 0 17px; overflow: visible; }
+.filters button { min-height: 44px; }
+.productCard { display: flex; flex-direction: column; }
+.productContent { display: flex; flex: 1; flex-direction: column; }
+.productContent > p { flex: 1; font-size: 13px; }
+.productContent dd { font-size: 12px; }
+.productContent > button { font-size: 13px; min-height: 44px; padding: 4px 0 0; }
+.productContent > button svg { flex: 0 0 16px; }
+.services { margin: 0 auto; max-width: 1420px; padding: 66px 48px 0; }
+.services .productGrid { margin-top: 20px; }
+.noResults { color: #394e63; font-size: 14px; padding: 12px 0 20px; }
+.noResults button { background: white; cursor: pointer; font: inherit; font-weight: 650; }
+
+@media (max-width: 860px) {
+  .shopIntro { padding: 88px 22px 34px; }
+  .catalog, .services { padding-inline: 22px; }
+}
+
+@media (max-width: 620px) {
+  .shopIntro { padding: 79px 14px 29px; }
+  .shopInner h1 { font-size: clamp(27px, 7.7vw, 37px); }
+  .spotlight { gap: 9px; margin-top: 16px; }
+  .spotlightCard { border-radius: 14px; grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .spotlightImage { aspect-ratio: 1.62 / 1; min-height: 0; }
+  .spotlightCopy { padding: 10px 10px 2px; }
+  .spotlightCopy h2 { font-size: 15px; }
+  .shopActions { gap: 8px; }
+  .shopActions a { font-size: 12px; padding: 0 11px; }
+  .catalog { padding: 37px 14px 49px; }
+  .services { padding: 45px 14px 0; }
+  .catalogHeading { gap: 12px; }
+  .catalogHeading h2 { font-size: 32px; }
+  .catalogHeading > p { font-size: 14px; }
+  .productGrid { gap: 9px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .productCard { border-radius: 14px; }
+  .productCard:hover { transform: none; }
+  .productImageWrap { aspect-ratio: 1.28 / 1; }
+  .modeBadge { font-size: 8px; left: 5px; padding: 4px 5px; top: 6px; }
+  .productContent { padding: 10px 9px 3px; }
+  .productCategory { font-size: 9px; letter-spacing: .04em; overflow-wrap: anywhere; }
+  .productContent h3 { font-size: 15px; line-height: 1.19; margin: 6px 0; overflow-wrap: break-word; }
+  .productContent > p { font-size: 12px; line-height: 1.45; min-height: 0; }
+  .productContent dl { gap: 7px; grid-template-columns: 1fr; margin-top: 10px; padding: 8px 0; }
+  .productContent dt { font-size: 9px; }
+  .productContent dd { margin-top: 2px; }
+  .services .productGrid { grid-template-columns: 1fr; }
+}
