@@ -4,8 +4,8 @@ import Link from "next/link";
 import styles from "./campaign.module.css";
 import ChristmasBells from "./ChristmasBells";
 
-const title = "Amigo Navideño | Amigo secreto gratis de DIXOY";
-const description = "Crea tu grupo de Amigo Navideño, comparte un solo enlace y organiza el sorteo con tu empresa, familia o amigos. Entra con Google.";
+const title = "Amigo secreto online gratis | Amigo Navideño de DIXOY";
+const description = "Haz un sorteo de amigo secreto online gratis. Crea un grupo para tu familia, amigos o empresa, comparte un enlace y organiza el intercambio de regalos.";
 const canonical = "https://dixoy.co/amigosecreto";
 const app = "https://app.dixoy.co";
 const game = app + "/eventos/amigo-secreto";
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical },
+  robots: { index: true, follow: true },
   openGraph: { title, description, url: canonical, locale: "es_CO", siteName: "DIXOY", type: "website" },
   twitter: { card: "summary", title, description },
 };
@@ -37,13 +38,13 @@ export default function AmigoSecreto() {
       <section className={styles.hero} aria-labelledby="titulo-amigo-secreto">
         <div className={styles.copy}>
           <p className={styles.kicker}>NAVIDAD CON DIXOY</p>
-          <h1 id="titulo-amigo-secreto">Amigo <em>Navideño</em></h1>
+          <h1 id="titulo-amigo-secreto">Amigo <em>Navideño</em>: amigo secreto online</h1>
           <p className={styles.description}>Organiza el intercambio de regalos de tu equipo, familia o amigos. Un solo enlace para invitar a todos.</p>
           <div className={styles.ctas}>
             <a className={styles.mainButton} href={game}>Crear mi grupo gratis</a>
             <a className={styles.altButton} href={game + "?tab=participaciones"}>Ver mis participaciones</a>
           </div>
-          <p className={styles.fine}>Entra con Google. No tienes que descargar nada.</p>
+          <p className={styles.fine}>Entra con Google. Si quieres volver en un toque, <a href={game + "#instalar-amigo-navideno"}>añade Amigo Navideño a tu pantalla de inicio</a>.</p>
           <p className={styles.signInHelp}>¿El botón de Google te devuelve al inicio? Si ya tienes una cuenta de DixApp, <a href={existingAccountLogin}>entra con Google desde DixApp</a>.</p>
           <p className={styles.fine}>¿Te invitaron? Abre el enlace que te envió quien organiza.</p>
         </div>
@@ -67,6 +68,14 @@ export default function AmigoSecreto() {
               <p>{step.text}</p>
             </article>
           ))}
+        </div>
+      </section>
+      <section className={styles.how} aria-labelledby="preguntas-amigo-secreto">
+        <h2 id="preguntas-amigo-secreto">Preguntas antes del sorteo</h2>
+        <div className={styles.steps}>
+          <article><h3>¿Cómo hago un sorteo de amigo secreto por internet?</h3><p>Crea el grupo, elige una fecha y un presupuesto, comparte la invitación y espera a que todos se inscriban. Quien organiza realiza el sorteo.</p></article>
+          <article><h3>¿Puedo encontrar mi grupo en Google?</h3><p>Google puede mostrar esta página pública, no los grupos. Para entrar a tu grupo, abre el enlace privado que te compartió quien organiza.</p></article>
+          <article><h3>¿Cómo lo guardo en mi celular?</h3><p><a href={game + "#instalar-amigo-navideno"}>Abre Amigo Navideño</a> y sigue las indicaciones para añadirlo a la pantalla de inicio. No necesitas App Store ni Google Play.</p></article>
         </div>
       </section>
       <section className={styles.business}>
