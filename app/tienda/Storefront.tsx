@@ -12,6 +12,10 @@ type Category =
   | "Promocionales"
   | "Imagen y espacios";
 
+type CatalogMode = "Personalizables" | "Listos para comprar";
+
+const catalogModes: CatalogMode[] = ["Personalizables", "Listos para comprar"];
+
 type Product = {
   id: string;
   name: string;
@@ -22,7 +26,7 @@ type Product = {
   example?: { image: string; alt: string };
   catalogPhoto?: boolean;
   minimum: string;
-  mode: "Personalizable" | "Compra directa" | "Proyecto a medida";
+  mode: "Personalizable" | "Listo para comprar" | "Proyecto a medida";
   time: string;
   service?: boolean;
   searchTerms?: string;
@@ -123,7 +127,7 @@ const products: Product[] = [
       "Cordones de 2 cm personalizados para carnés, acreditaciones y equipos de trabajo.",
     image: "/media/projects/corporate-textile/lanyards.webp",
     minimum: "Desde 25 unidades",
-    mode: "Compra directa",
+    mode: "Personalizable",
     time: "5–7 días hábiles",
   },
   {
@@ -234,7 +238,7 @@ function ProductCard({ product, addProduct }: { product: Product; addProduct: (i
           className={`${styles.modeBadge} ${
             product.mode === "Proyecto a medida"
               ? styles.projectBadge
-              : product.mode === "Compra directa"
+              : product.mode === "Listo para comprar"
                 ? styles.directBadge
                 : ""
           }`}
@@ -279,14 +283,21 @@ export default function Storefront() {
   const [cartOpen, setCartOpen] = useState(false);
 
   const [query, setQuery] = useState("");
+  const [catalogMode, setCatalogMode] = useState<CatalogMode>("Personalizables");
+  const modeProducts = useMemo(
+    () => retailProducts.filter((product) =>
+      catalogMode === "Personalizables" ? product.mode === "Personalizable" : product.mode === "Listo para comprar",
+    ),
+    [catalogMode],
+  );
   const visibleProducts = useMemo(() => {
     const terms = fold(query.trim()).split(/\s+/).filter(Boolean);
-    return retailProducts.filter((product) => {
+    return modeProducts.filter((product) => {
       if (activeCategory !== "Todos" && activeCategory !== product.category) return false;
       const searchable = fold([product.name, product.category, product.description, product.searchTerms || ""].join(" "));
       return terms.every((term) => searchable.includes(term));
     });
-  }, [activeCategory, query]);
+  }, [activeCategory, query, modeProducts]);
 
   const cartItems = useMemo(
     () =>
@@ -422,8 +433,26 @@ export default function Storefront() {
       <section aria-labelledby="productos-titulo" className={styles.catalog} id="catalogo">
         <div className={styles.catalogHeading} id="regalos">
           <h2 id="productos-titulo">Productos</h2>
-          <p>Personalizados para personas y empresas. Cada ficha indica qué cantidades puedes cotizar.</p>
+          <p>Elige productos para personalizar o consulta los que se venden sin personalización.</p>
         </div>
+        <div aria-label="Tipo de producto" className={styles.filters} role="group">
+          {catalogModes.map((mode) => (
+            <button
+              aria-pressed={catalogMode === mode}
+              className={catalogMode === mode ? styles.activeFilter : ""}
+              key={mode}
+              onClick={() => { setCatalogMode(mode); setQuery(""); setActiveCategory("Todos"); }}
+              type="button"
+            >
+              {mode}
+            </button>
+          ))}
+        </div>
+        {catalogMode === "Personalizables" && (
+          <p className={styles.noResults}>Las fotos muestran ejemplos. Cuéntanos tu idea y confirmamos el diseño, el precio y la entrega antes de producir.</p>
+        )}
+        {modeProducts.length ? (
+          <>
         <label className={styles.catalogSearch}>
           <span>Buscar en el catálogo</span>
           <input onChange={(event) => setQuery(event.target.value)} placeholder="Ej. mugs, termos o camisetas" type="search" value={query} />
@@ -450,6 +479,15 @@ export default function Storefront() {
             <p role="status">No encontramos productos con esa búsqueda.</p>
             <button className={styles.secondaryButton} onClick={() => { setQuery(""); setActiveCategory("Todos"); }} type="button">
               Ver todos los productos
+            </button>
+          </div>
+        )}
+          </>
+        ) : (
+          <div className={styles.noResults}>
+            <p role="status">Por ahora no hay productos listos para comprar sin personalización.</p>
+            <button className={styles.secondaryButton} onClick={() => setCatalogMode("Personalizables")} type="button">
+              Ver productos personalizables
             </button>
           </div>
         )}
